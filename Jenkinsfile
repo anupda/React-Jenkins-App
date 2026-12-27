@@ -30,6 +30,7 @@ stage ('Install Tools'){
     }
     stage ('Deploy'){
         steps{
+    sh"cd React-Jenkins-app/"        
     sh "sudo cp -r dist/* /var/www/html/"
     sh "sudo systemctl restart nginx"
     echo "Application deployed successfully"
