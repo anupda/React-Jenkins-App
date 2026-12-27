@@ -1,47 +1,56 @@
-pipeline{
+pipeline {
     agent any
 
-    stages{
-        steps{
-        stage ('Checkout SCM'){
-    checkout scm
-    echo "Code checked out successfully"
-
-    }
+    stages {
+        stage('Checkout SCM') {
+            steps {
+                dir('React-Jenkins-App')
+                {
+                checkout scm
+                echo "Code checked out successfully"
+                }
+            }
         }
-stage ('Install Tools'){
-    steps{
-    sh "sudo apt update"
-    sh "sudo apt install nodejs npm nginx-y"
-    echo "Nodejs and npm installed successfully"
-    }
-}
-    stage ('Install Dependencies'){
-        steps{
-            dir('React-Jenkins-App'){
-    sh"pwd"               
-    sh "npm install"
-    echo "Dependencies installed successfully"
-    }
-    }
-    }
-    stage ('Build'){
-        steps{
-    dir('React-Jenkins-App'){         
-    sh "npm run build"
-    echo "Build completed successfully"
-    }
-    }
-    stage ('Deploy'){
-        steps{
-          dir('React-Jenkins-App'){         
-    sh"cd React-Jenkins-app/"        
-    sh "sudo cp -r dist/* /var/www/html/"
-    sh "sudo systemctl restart nginx"
-    echo "Application deployed successfully"
-    }
-    }
-}
-}
+        stage('Install Tools') {
+            steps {
+                dir('React-Jenkins-App')
+                {
+                sh "sudo apt update"
+                sh "sudo apt install nodejs npm nginx -y"
+                echo "Nodejs, npm and nginx installed successfully"
+                }
+            }
+        }
+        stage('Install Dependencies') {
+            steps {
+                dir('React-Jenkins-App')
+                {
+                    sh "npm install"
+                    echo "Dependencies installed successfully"
+                }
+            }
+        }
+        stage('Build') {
+            steps {
+                dir('React-Jenkins-App')
+                {
+                sh 'npm run build'
+                sh "npm run build"
+                echo "Build completed successfully"
+                }
+            }
+        }
+        stage('Deploy') {
+            
+            steps {
+                dir('React-Jenkins-App')
+                {
+                sh 'npm run build'
+                sh "sudo cp -r dist/* /var/www/html/"
+                sh "sudo systemctl restart nginx"
+                echo "Application deployed successfully"
+                }
+            }
+        }
     }
 }
